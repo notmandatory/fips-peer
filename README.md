@@ -23,9 +23,9 @@ This repo holds:
 
 ```sh
 podman login ghcr.io
-podman build --build-arg FIPS_VERSION=0.5.3 \
-  -t ghcr.io/notmandatory/fips-peer:0.5.3 .
-podman push ghcr.io/notmandatory/fips-peer:0.5.3
+podman build --build-arg FIPS_VERSION=0.5.4 \
+  -t ghcr.io/notmandatory/fips-peer:0.5.4 .
+podman push ghcr.io/notmandatory/fips-peer:0.5.4
 ```
 
 Or use [`just`](https://github.com/casey/just), which reads the version from
