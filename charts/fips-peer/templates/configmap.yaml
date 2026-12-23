@@ -1,6 +1,6 @@
 {{- $cfg := deepCopy .Values.fipsConfig -}}
 {{- $node := default (dict) (get $cfg "node") -}}
-{{- $_ := set $node "identity" (dict "nsec" "__FIPS_NSEC__") -}}
+{{- $_ := set $node "identity" (dict "persistent" true) -}}
 {{- $_ := set $cfg "node" $node -}}
 apiVersion: v1
 kind: ConfigMap

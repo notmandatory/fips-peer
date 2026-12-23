@@ -23,7 +23,7 @@ dnsPolicy: ""
 nameOverride: ""
 fullnameOverride: ""
 
-# Node identity. The nsec is injected into fips.yaml at pod start by an init
+# Node identity. The nsec is written to fips.key at pod start by an init
 # container and is never written to the chart's ConfigMap.
 identity:
   # Display only: the node's npub, shown in NOTES and the chart README.
@@ -36,7 +36,7 @@ identity:
   nsec: ""
 
 # Rendered verbatim into /etc/fips/fips.yaml. Any key the daemon accepts may be
-# set here. fipsConfig.node.identity is overwritten by the chart with the
+# set here. fipsConfig.node.identity is overwritten by the chart to use the
 # Secret-backed key, so do not set it here.
 fipsConfig:
   node:

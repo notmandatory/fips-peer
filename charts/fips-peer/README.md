@@ -20,7 +20,7 @@ DNAT a public IP/port to the node.
 - Optionally a `Secret` when `identity.nsec` is set (otherwise bring your own
   via `identity.existingSecret`).
 
-The node identity (nsec) is injected into `fips.yaml` by an init container and
+The node identity (nsec) is written to `fips.key` by an init container and
 never written to the ConfigMap.
 
 ## Key values

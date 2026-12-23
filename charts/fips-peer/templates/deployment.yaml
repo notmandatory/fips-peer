@@ -54,9 +54,9 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       initContainers:
-        # fips.yaml is rendered from the ConfigMap with a placeholder for the
-        # node secret key; this container substitutes the key from the Secret
-        # so the key never lands in the ConfigMap.
+        # The daemon reads its identity only from fips.key beside fips.yaml
+        # (0.6.0 refuses node.identity.nsec); this container writes the key
+        # there from the Secret so it never lands in the ConfigMap.
         - name: render-config
           image: {{ include "fips.image" . | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
@@ -64,9 +64,9 @@ spec:
           args:
             - |
               set -eu
-              sed "s|__FIPS_NSEC__|${FIPS_NSEC}|g" \
-                /config-template/fips.yaml > /etc/fips/fips.yaml
+              cp /config-template/fips.yaml /etc/fips/fips.yaml
               chmod 600 /etc/fips/fips.yaml
+              (umask 077; printf '%s\n' "${FIPS_NSEC}" > /etc/fips/fips.key)
               cp /config-template/hosts /etc/fips/hosts
               {{- if .Values.meshFirewall.enabled }}
               cp /config-template/fips.nft /etc/fips/fips.nft
